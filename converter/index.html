@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Unit Converter</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="main-container">
+        <h1>Unit Converters</h1>
+
+        <div class="converter-card" id="distance-converter">
+            <h2> Distance</h2>
+            <div class="converter-body">
+                <div class="converter-section">
+                    <input type="number" id="distance-input" placeholder="Enter value">
+                    <select id="distance-from-unit"></select>
+                </div>
+                <div class="equals-sign">=</div>
+                <div class="converter-section">
+                    <input type="text" id="distance-output" readonly placeholder="Result">
+                    <select id="distance-to-unit"></select>
+                </div>
+            </div>
+            <button id="distance-convert-btn" class="convert-button">Convert</button>
+        </div>
+
+        <div class="converter-card" id="speed-converter">
+            <h2> Speed</h2>
+            <div class="converter-body">
+                <div class="converter-section">
+                    <input type="number" id="speed-input" placeholder="Enter value">
+                    <select id="speed-from-unit"></select>
+                </div>
+                <div class="equals-sign">=</div>
+                <div class="converter-section">
+                    <input type="text" id="speed-output" readonly placeholder="Result">
+                    <select id="speed-to-unit"></select>
+                </div>
+            </div>
+            <button id="speed-convert-btn" class="convert-button">Convert</button>
+        </div>
+
+        <div class="converter-card" id="temperature-converter">
+            <h2> Temperature</h2>
+            <div class="converter-body">
+                <div class="converter-section">
+                    <input type="number" id="temperature-input" placeholder="Enter value">
+                    <select id="temperature-from-unit"></select>
+                </div>
+                <div class="equals-sign">=</div>
+                <div class="converter-section">
+                    <input type="text" id="temperature-output" readonly placeholder="Result">
+                    <select id="temperature-to-unit"></select>
+                </div>
+            </div>
+            <button id="temperature-convert-btn" class="convert-button">Convert</button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

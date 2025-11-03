@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>River Crossing Puzzle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>River Crossing Puzzle 🐺🐐🥬</h1>
+    <div id="game-container">
+        <div id="left-bank" class="bank">
+            <div id="farmer" class="character" draggable="true">👨‍🌾</div>
+            <div id="wolf" class="character" draggable="true">🐺</div>
+            <div id="goat" class="character" draggable="true">🐐</div>
+            <div id="cabbage" class="character" draggable="true">🥬</div>
+        </div>
+
+        <div id="river">
+            <div id="boat"></div>
+        </div>
+
+        <div id="right-bank" class="bank"></div>
+    </div>
+
+    <div id="controls">
+        <button id="cross-button">Cross River</button>
+        <button id="reset-button">Reset</button>
+    </div>
+    
+    <p id="message-box">Move the characters to the boat and then cross the river!</p>
+
+    <script src="script.js"></script>
+</body>
+</html>

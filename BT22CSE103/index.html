@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Planet's Future | CSL224 Project</title>
+    
+    <!-- I'm using the 'Inter' font from Google. It's super clean and readable. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Can't go wrong with Font Awesome for icons! -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- And here's our stylesheet where all the magic happens. -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER & NAVIGATION -->
+    <!-- The header is the first thing people see, so it's got the main nav and a big welcome message. -->
+    <header id="home">
+        <nav class="navbar">
+            <div class="logo">CSL224</div>
+            
+            <!-- This is a neat trick for a CSS-only mobile menu. The checkbox state toggles the menu visibility. -->
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+            <label for="nav-toggle" class="nav-toggle-label">
+                <span></span>
+            </label>
+            
+            <!-- Standard navigation links. The last one is styled as a button to stand out. -->
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#methods">Our Methods</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#action" class="nav-btn-special">Take Action</a></li>
+            </ul>
+        </nav>
+        
+        <div class="header-content">
+            <h3 class="subtitle">Sustainability</h3>
+            <h1 class="title">STARTS WITH YOU</h1>
+            <a href="#mission" class="cta-button">Discover Our Mission</a>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <!-- I've wrapped the main page content in a <main> tag for good semantics. -->
+    <main>
+        <!-- Mission Section -->
+        <section id="mission" class="content-section">
+            <div class="container">
+                <h2 class="section-title">We Conserve Land Through Action</h2>
+                <p class="section-paragraph">
+                    Our planet's greatest landscapes are threatened by road construction, oil exploration, and mining. We aim to shield these precious areas from harm, but we can't do it alone. Find out how you can help make a real difference.
+                </p>
+            </div>
+        </section>
+
+        <!-- About & Action Cards -->
+        <section id="about" class="cards-section">
+            <div class="container card-container">
+                <article class="card">
+                    <h3>ABOUT US</h3>
+                    <p>Discover our organization's history, our core mission, and the proven methods we use to achieve lasting results in environmental conservation over decades of advocacy.</p>
+                    <a href="#about" class="card-link">More About Our Mission</a>
+                </article>
+                <article class="card" id="action">
+                    <h3>TAKE ACTION</h3>
+                    <p>Ready to make a difference? You can become a vital contributor to our cause by donating, or by participating directly in our on-the-ground conservation projects.</p>
+                    <a href="#action" class="card-link">Get Involved Today</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- Our Methods Section -->
+        <section id="methods" class="methods-section">
+            <div class="container">
+                <h2 class="section-title">Our Core Methods</h2>
+                <div class="methods-grid">
+                    <div class="method-card">
+                        <i class="fas fa-flask-vial"></i>
+                        <h4>Research</h4>
+                        <p>We use cutting-edge science and data to identify critical habitats that need protection and to measure the impact of our work.</p>
+                    </div>
+                    <div class="method-card">
+                        <i class="fas fa-seedling"></i>
+                        <h4>Restoration</h4>
+                        <p>Our teams work on the ground to restore natural ecosystems by planting native trees, cleaning waterways, and reintroducing wildlife.</p>
+                    </div>
+                    <div class="method-card">
+                        <i class="fas fa-bullhorn"></i>
+                        <h4>Advocacy</h4>
+                        <p>We campaign for stronger environmental laws, holding corporations and governments accountable for a truly sustainable future.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Gallery Section -->
+        <section id="gallery" class="gallery-section">
+            <div class="container">
+                <h2 class="section-title">A Glimpse of Our Work</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?q=80&w=1974&auto=format&fit=crop" alt="A stunning waterfall in a lush forest" loading="lazy">
+                        <div class="caption"><span>Protecting Highlands</span></div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?q=80&w=2070&auto=format&fit=crop" alt="Green rolling hills under a clear sky" loading="lazy">
+                        <div class="caption"><span>Preserving Coastlines</span></div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?q=80&w=2175&auto=format&fit=crop" alt="A winding river through a vibrant green landscape" loading="lazy">
+                        <div class="caption"><span>Restoring Waterways</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="testimonials-section">
+             <div class="container">
+                <h2 class="section-title">Voices of Change</h2>
+                <div class="testimonial-container">
+                    <blockquote class="testimonial">
+                        <p>"Joining this cause was the best decision I've ever made. Seeing the direct impact of our work on the local environment is incredibly rewarding."</p>
+                        <footer>- Alex Johnson, Volunteer</footer>
+                    </blockquote>
+                    <blockquote class="testimonial">
+                        <p>"Their advocacy is fearless and effective. They are a powerful voice for our planet's future, and I'm proud to be a contributor."</p>
+                        <footer>- Dr. Elena Rodriguez, Donor</footer>
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <!-- A more detailed footer with multiple columns. -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>About Us</h4>
+                <p>We are dedicated to protecting our planet's precious ecosystems through scientific research, restoration, and public advocacy.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#action">Take Action</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Join Our Newsletter</h4>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>CSL224 Project, VNIT Nagpur</p>
+        </div>
+    </footer>
+
+</body>
+</html>

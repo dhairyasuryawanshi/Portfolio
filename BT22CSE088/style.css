@@ -1,0 +1,477 @@
+/* ------------------- */
+/* -- VARIABLES & RESET -- */
+/* ------------------- */
+:root {
+  --primary-color: #20c997; /* Vibrant Green */
+  --primary-hover: #1baa80;
+  --dark-color: #212529; /* Deep Charcoal */
+  --light-color: #f8f9fa; /* Off-white */
+  --text-color: #444; /* Darker text for readability */
+  --light-text: #fff;
+  --border-radius: 12px;
+  --shadow: 0 10px 30px rgba(0,0,0,.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth; /* Smooth scrolling for anchor links */
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.7;
+  background-color: var(--light-color);
+  color: var(--text-color);
+  overflow-x: hidden; /* Prevent horizontal scroll from animations */
+}
+
+/* ------------------- */
+/* -- HEADER & NAV -- */
+/* ------------------- */
+.header {
+  background-image:
+    linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5)),
+    url('https://s3-us-west-2.amazonaws.com/s.cdpn.io/1083533/header.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* Parallax effect for header background */
+  color: var(--light-text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative; /* Needed for parallax */
+}
+
+/* Sticky Navbar Styles */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: background-color .4s ease, backdrop-filter .4s ease, box-shadow .4s ease;
+  background-color: rgba(22, 22, 22, 0.2); /* Slightly transparent by default */
+  backdrop-filter: blur(5px); /* Subtle blur for glassmorphism */
+  -webkit-backdrop-filter: blur(5px);
+}
+
+/* Navbar on scroll (triggered by JavaScript in previous versions, now always slightly blurred) */
+/* For a CSS-only sticky header effect, you'd need a scroll-driven animation which is complex,
+   so we keep it slightly blurred by default or use intersection observer */
+
+
+.nav-logo {
+  font-size: 1.8em;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--light-text);
+  text-decoration: none;
+  margin-left: 30px;
+  font-weight: 600; /* Slightly less bold than before */
+  position: relative;
+  padding: 5px 0;
+  transition: color .3s ease;
+}
+
+/* Underline effect for nav links */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--primary-color);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.nav-links a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.header-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.header-content p {
+  font-size: 1.5em; /* Slightly larger */
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.header-content h1 {
+  font-size: 5.5em; /* Larger heading */
+  font-weight: 800;
+  margin: .1em 0 .2em; /* Adjusted margin */
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  line-height: 1.1;
+}
+
+.cta-button {
+  display: inline-flex; /* Use flex for icon alignment */
+  align-items: center;
+  gap: 8px; /* Space between text and icon */
+  background: var(--primary-color);
+  color: var(--light-text);
+  padding: 15px 35px;
+  border-radius: 50px;
+  text-decoration: none;
+  margin-top: 25px;
+  font-weight: 700;
+  font-size: 1.1em;
+  transition: transform .3s ease, background-color .3s ease, box-shadow .3s ease;
+  box-shadow: 0 8px 20px rgba(32, 201, 151, 0.4); /* Stronger initial shadow */
+  position: relative;
+  overflow: hidden;
+  border: none; /* Ensure no default button border if used on a <button> */
+}
+.cta-button::after {
+  content: '→'; /* Arrow icon */
+  position: relative; /* Relative to flow */
+  opacity: 0;
+  transform: translateX(-5px); /* Start slightly left */
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.cta-button:hover {
+  background: var(--primary-hover);
+  transform: scale(1.05) translateY(-5px); /* More pronounced lift */
+  box-shadow: 0 12px 30px rgba(32, 201, 151, 0.6); /* More pronounced shadow */
+}
+.cta-button:hover::after {
+  opacity: 1;
+  transform: translateX(0); /* Slide into view */
+}
+
+/* ------------------- */
+/* -- MAIN CONTENT -- */
+/* ------------------- */
+.main-content {
+  padding: 100px 20px 80px; /* More vertical padding */
+  text-align: center;
+  max-width: 1200px; /* Constrain width for better readability */
+  margin: 0 auto;
+}
+
+.main-content > p {
+  max-width: 900px;
+  margin: 0 auto 80px; /* More margin below paragraph */
+  font-size: 1.3em; /* Slightly larger text */
+  line-height: 1.8;
+  color: #333;
+}
+.main-content > p a {
+  color: var(--primary-color);
+  font-weight: 700;
+  text-decoration: none;
+  position: relative;
+}
+/* Underline effect for intro paragraph links */
+.main-content > p a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--primary-color);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease-out;
+}
+.main-content > p a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+
+.features-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px; /* More space between cards */
+  flex-wrap: wrap;
+  padding: 20px;
+}
+
+.feature {
+  flex-basis: 45%;
+  max-width: 550px;
+  text-align: left;
+  background: #fff;
+  padding: 35px; /* More padding inside cards */
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  transition: transform .4s ease, box-shadow .4s ease;
+  overflow: hidden; /* For image hover zoom */
+  position: relative; /* For child animations */
+}
+.feature:hover {
+  transform: translateY(-15px); /* More pronounced lift */
+  box-shadow: 0 20px 50px rgba(0,0,0,.15); /* Stronger shadow on hover */
+}
+.feature:hover img {
+    transform: scale(1.08); /* More pronounced image zoom */
+}
+
+.feature h2 {
+  margin-bottom: 18px; /* Adjusted margin */
+  font-size: 2.2em; /* Larger heading */
+  color: var(--dark-color);
+}
+
+.feature p {
+  margin-bottom: 25px; /* Adjusted margin */
+  font-size: 1.05em;
+  color: #666; /* Softer text color */
+}
+
+.feature figure {
+  margin-top: 25px;
+  border-radius: var(--border-radius);
+  overflow: hidden; /* Ensures image zoom stays within bounds */
+  position: relative; /* For animations */
+}
+
+.feature img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform .5s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Smoother image transition */
+}
+
+.feature figcaption {
+  margin-top: 10px;
+  font-style: italic;
+  font-size: .9em;
+  color: #777;
+  text-align: center;
+}
+
+/* ------------------- */
+/* -- FOOTER -- */
+/* ------------------- */
+.site-footer {
+  background-color: var(--dark-color);
+  color: #a9a9a9;
+  padding: 60px 0 30px; /* More padding */
+  margin-top: 80px; /* More space above footer */
+}
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px; /* More space between columns */
+}
+.footer-column {
+  flex: 1;
+  min-width: 220px; /* Slightly smaller min-width for flexibility */
+}
+.footer-column h3 {
+  color: var(--light-text);
+  margin-bottom: 20px; /* More margin */
+  font-weight: 700;
+  font-size: 1.2em;
+}
+.footer-column ul {
+  list-style: none;
+}
+.footer-column ul li {
+  margin-bottom: 12px; /* More margin */
+}
+.footer-column a, .social-links a {
+  color: #a9a9a9;
+  text-decoration: none;
+  transition: color 0.3s ease, padding-left 0.3s ease;
+  position: relative; /* For underline effect */
+}
+/* Underline effect for footer links */
+.footer-column a::after, .social-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--primary-color);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease-out;
+}
+.footer-column a:hover::after, .social-links a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.footer-column a:hover, .social-links a:hover {
+  color: var(--primary-color);
+  padding-left: 5px; /* Subtle slide effect on hover */
+}
+.social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* More space between social links */
+}
+.footer-bottom {
+  text-align: center;
+  margin-top: 50px; /* More margin */
+  padding-top: 25px; /* More padding */
+  border-top: 1px solid #444;
+  font-size: 0.9em;
+  line-height: 1.6;
+}
+
+/* ------------------- */
+/* -- ANIMATIONS -- */
+/* ------------------- */
+
+/* Header elements fade in with stagger */
+.fade-in-up-stagger {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 0.8s ease-out forwards var(--stagger-delay);
+}
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* General fade-in-on-scroll (for main p, features, footer columns) */
+.fade-in-on-scroll {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  /* Use a CSS class toggled by JS IntersectionObserver (if using JS) or directly on page load if elements are visible */
+}
+/* This class will be added by a (hypothetical) JS IntersectionObserver */
+.fade-in-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered animation for images within a feature card */
+.feature .fade-in-on-scroll-child {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+/* When the parent feature card is visible, its children animate */
+.feature.is-visible .fade-in-on-scroll-child:nth-child(1) {
+  transition-delay: 0.3s;
+  opacity: 1;
+  transform: translateY(0);
+}
+.feature.is-visible .fade-in-on-scroll-child:nth-child(2) {
+  transition-delay: 0.5s;
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Apply this to figures in HTML: <figure class="fade-in-on-scroll-child"> */
+
+
+/* ------------------- */
+/* -- MOBILE & MENU (CSS-Only) -- */
+/* ------------------- */
+.hamburger, .close-menu { display: none; } /* Hide by default */
+.menu-toggle { display: none; } /* Hide the actual checkbox */
+
+@media (max-width: 768px) {
+  nav { padding: 15px 20px; }
+  .nav-logo { font-size: 1.5em; }
+  .hamburger {
+    display: block;
+    font-size: 2em;
+    color: white;
+    text-decoration: none;
+    z-index: 1001;
+    cursor: pointer;
+  }
+  .close-menu {
+    display: block;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 2.5em;
+    line-height: 1;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+  .close-menu:hover {
+    transform: rotate(90deg);
+  }
+
+  .nav-links {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(10, 10, 10, 0.98);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transform: translateX(100%); /* Hidden by default */
+    transition: transform .5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  }
+  .nav-links a { font-size: 1.8em; margin: 0; }
+
+  /* CSS-only menu toggle: when checkbox is checked, show the nav-links */
+  .menu-toggle:checked ~ .nav-links {
+    transform: translateX(0);
+  }
+  .menu-toggle:checked ~ .hamburger {
+    opacity: 0; /* Hide hamburger when menu is open */
+    pointer-events: none;
+  }
+
+  .header-content h1 { font-size: 2.8em; }
+  .header-content p { font-size: 1.2em; }
+  .cta-button { padding: 12px 30px; font-size: 1em; }
+
+  .main-content { padding: 60px 15px; }
+  .main-content > p { font-size: 1.1em; margin-bottom: 50px; }
+
+  .features-container { gap: 30px; padding: 15px; }
+  .feature { flex-basis: 100%; max-width: 100%; padding: 25px; }
+  .feature h2 { font-size: 1.8em; }
+  .feature p { font-size: 1em; }
+
+  .footer-container { flex-direction: column; text-align: center; gap: 30px; }
+  .social-links { align-items: center; }
+  .footer-bottom { margin-top: 40px; padding-top: 20px; }
+}

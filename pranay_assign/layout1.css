@@ -1,0 +1,134 @@
+*{
+    margin:0px;
+    padding:0px;
+}
+
+#main
+{   
+    height:100vh;
+    width:100vw;
+  background-image: url(https://s3-us-west-2.amazonaws.com/s.cdpn.io/1083533/header.jpg
+  );
+  background-size: cover;
+    flex-direction:row;
+}
+#heading
+{
+    display: inline-block;
+}
+#mainheading
+{
+   padding-top:200px;
+   text-align:center;
+}
+button{
+    padding:10px;
+    border-radius: 20px;
+    background-color:rgb(3, 123, 69);
+    border: 1px,black;
+}
+#navbar
+{    
+     display: inline-block;
+     display: flex;
+     list-style-type: none;
+     width: 400px;
+     justify-content: space-between;
+     position:absolute;
+     right: 0;
+     top:0;
+    
+}
+a
+{
+    text-decoration: none;
+    color: black;
+  
+}
+html
+{
+    scroll-behavior: smooth;
+}
+#paragraph{ 
+     text-align: center;
+     margin-top:75px;
+     margin-bottom: 85px;
+}
+#container2
+{
+    display: flex;
+    justify-content: space-evenly;
+}
+#box1,#box2
+{
+    padding-top: 30px;
+    width:400px;
+    text-align: center;
+    
+}
+.class1
+{    
+     margin:10px;
+     margin-bottom: 15px;
+     font-size: larger;
+     color: greenyellow;
+}
+img
+{
+    height: 300px;
+    width:100%
+}
+#footer1
+{
+    margin-top:100px;
+    text-align: center;
+    color: white;
+    background-color: black;
+    padding-top:50px;
+
+}
+@media screen and (max-width: 768px) {
+    #main {
+        background-size: 100% 120%; 
+        background-position: center top; 
+    }
+    #navbar {
+        width: 300px; 
+        padding: 10px; 
+        justify-content: space-around;
+    }
+    #heading
+    {
+        font-size:30px;
+    }
+    #box1, #box2 {
+        width: 300px; 
+        margin-bottom: 20px; 
+    }
+}
+
+
+@media screen and (max-width: 480px) {
+    #main {
+        background-size: 100% 150%; 
+        background-position: center top; 
+    }
+    #navbar {
+        width: 200px; 
+        flex-direction: column; 
+        align-items: flex-end; 
+        
+    }
+    #heading
+    {
+        font-size:20px;
+    }
+    
+    #box1, #box2 {
+        width: 150px;
+        margin-bottom: 20px; 
+        padding-top: 20px; 
+        font-size:12px;
+    }
+
+}

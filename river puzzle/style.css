@@ -1,0 +1,101 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background-color: #f0f8ff;
+    margin: 0;
+}
+
+h1 {
+    color: #333;
+}
+
+#game-container {
+    display: flex;
+    align-items: center;
+    border: 2px solid #87ceeb;
+    padding: 20px;
+    background-color: #e0ffff;
+    border-radius: 10px;
+}
+
+.bank {
+    width: 200px;
+    height: 300px;
+    border: 2px dashed #a52a2a;
+    background-color: #90ee90;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+#river {
+    width: 250px;
+    height: 320px;
+    background-color: #add8e6;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+#boat {
+    width: 100px;
+    height: 50px;
+    background-color: #d2b48c;
+    border: 2px solid #8b4513;
+    position: absolute;
+    left: 20px; /* Initial position on the left side */
+    transition: left 1s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.character {
+    font-size: 2.5em;
+    cursor: pointer;
+    user-select: none; /* Prevents text selection on drag */
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.on-boat {
+    position: absolute;
+    /* JS will handle positioning within the boat */
+}
+
+#controls {
+    margin-top: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 1em;
+    cursor: pointer;
+    border: 2px solid #4682b4;
+    border-radius: 5px;
+    background-color: #5f9ea0;
+    color: white;
+    margin: 0 10px;
+}
+
+button:hover {
+    background-color: #4682b4;
+}
+
+#message-box {
+    margin-top: 20px;
+    font-size: 1.2em;
+    color: #ff0000;
+    font-weight: bold;
+    height: 25px;
+}
